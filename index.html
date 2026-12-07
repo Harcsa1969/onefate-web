@@ -266,7 +266,7 @@ function set(l,save){var i=D.L.indexOf(l);if(i<0){l='hu';i=0;}cur=l;
  document.querySelectorAll('[data-i]').forEach(function(e){var t=D.T[e.dataset.i];if(t)e.innerHTML=t[i];});
  document.querySelectorAll('.tracks small').forEach(function(e){var h=e.dataset.hu,t=D.S[h];e.textContent=(i&&t)?t[i-1]:h;});
  document.querySelectorAll('.tracks .v').forEach(function(e){if(!i){e.textContent=e.dataset.hu;return;}
-  try{e.textContent=new Intl.NumberFormat(LOC[l],{notation:'compact',maximumFractionDigits:1}).format(+e.dataset.n);}catch(x){}});
+  if(!+e.dataset.n){e.textContent='';return;}try{e.textContent=new Intl.NumberFormat(LOC[l],{notation:'compact',maximumFractionDigits:1}).format(+e.dataset.n);}catch(x){}});
  document.querySelectorAll('[data-age]').forEach(function(e){var h=e.dataset.age,t=D.M[h];e.textContent=(i&&t)?t[i-1]:h;});
  document.querySelectorAll('.lbl-play').forEach(function(e){e.textContent=D.U.play[i];});
  document.querySelectorAll('.lbl-listen').forEach(function(e){e.textContent=D.U.listen[i];e.parentNode.title=D.T.spotetc[i];});
