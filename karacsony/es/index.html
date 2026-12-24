@@ -35,6 +35,7 @@ var done=false;
 function onYouTubeIframeAPIReady(){new YT.Player("p",{events:{onApiChange:function(e){
   if(done)return;var y=e.target,l=y.getOption("captions","tracklist")||[];
   if(l.some(function(t){return t.languageCode==="es"})){done=true;y.setOption("captions","track",{languageCode:"es"})}
+  else if(l.length){done=true;y.unloadModule("captions")}
 }}})}
 </script>
 <script src="https://www.youtube.com/iframe_api" async></script>

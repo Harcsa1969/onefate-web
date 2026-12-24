@@ -26,7 +26,7 @@ a{display:inline-block;padding:14px 24px;border-radius:999px;background:#c4161c;
 </head>
 <body>
 <h1>С Рождеством!</h1>
-<div class="v"><iframe id="p" src="https://www.youtube.com/embed/JJ8v2WgaNTc?autoplay=1&amp;playsinline=1&amp;rel=0&amp;cc_load_policy=1&amp;cc_lang_pref=ru&amp;hl=ru&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fonefatemetal.com" title="Christmas Miracle 2026" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="v"><iframe id="p" src="https://www.youtube.com/embed/JJ8v2WgaNTc?autoplay=1&amp;playsinline=1&amp;rel=0&amp;cc_lang_pref=ru&amp;hl=ru&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fonefatemetal.com" title="Christmas Miracle 2026" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 <p>Christmas Miracle 2026 · <span dir="auto">Рождественская история Диккенса</span></p>
 <a href="https://www.youtube.com/watch?v=JJ8v2WgaNTc">▶ Открыть на YouTube</a>
 <script>
@@ -35,6 +35,7 @@ var done=false;
 function onYouTubeIframeAPIReady(){new YT.Player("p",{events:{onApiChange:function(e){
   if(done)return;var y=e.target,l=y.getOption("captions","tracklist")||[];
   if(l.some(function(t){return t.languageCode==="ru"})){done=true;y.setOption("captions","track",{languageCode:"ru"})}
+  else if(l.length){done=true;y.unloadModule("captions")}
 }}})}
 </script>
 <script src="https://www.youtube.com/iframe_api" async></script>
